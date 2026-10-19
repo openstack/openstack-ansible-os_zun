@@ -261,6 +261,12 @@ zun_service_endpoint_type: internalURL
 # Select between the 'runc' or 'kata' runtime
 zun_container_runtime: runc
 
+## Availability Zone
+# Default availability zone of zun-compute services. It follows the common
+# openstack_default_availability_zone variable and is "nova" when that is not
+# set, which is also the default of Zun itself.
+zun_default_availability_zone: "{{ openstack_default_availability_zone | default('nova', true) }}"
+
 # If ``zun_osapi_compute_workers`` is unset the system will use half the number of available VCPUS to
 # compute the number of api workers to use.
 # zun_osapi_compute_workers: 16
